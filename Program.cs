@@ -1,1232 +1,899 @@
-﻿#region variables
-//  Precios menu
-double priceMenuMatcha = 29.99;
-double priceMenuRedV = 34.99;
-double priceMenuLlave = 32.99;
-double priceMenuLotus = 19.99;
-double priceMenuBigN = 49.99;
+﻿using System;
+using System.Collections;
+using System.Collections.Generic;
 
-//  Precios  extras 
-const double priceExtraPatatasTofu = 3.50;
-const double priceExtraLatte = 2.50;
-const double priceExtraSalsa = 0.80;
-const double suplementoDomicilio = 3.00;
-
-// Cantidades  pedido
-int menuMatcha = 0;
-int menuRedV = 0;
-int menuLlave = 0;
-int menuLotus = 0;
-int menuBigN = 0;
-int cantidadPedirCarta;
-double priceTotal = 0;
-double priceTotalExtras = 0;
-int totalMenu = 0;
-
-// Datos del pedido 
-string nombreCliente = "";
-string direccionCliente = "";
-int opcionModalidad;
-string nombreModalidad = "";
-double suplementoModalidad = 0;
-int numeroOperacion = 0;
-bool extraPatatasTofu = false, extraLatte = false, extraSalsa = false;
-
-//  descuento 
-const string cuponValido = "Mikel2026";
-const double porcentajeDescuento = 0.26; // 
-
-// Stock
-int stockMenuMacha = 10;
-int stockMenuRedV = 10;
-int stockMenuLotus = 10;
-int stockMenuLlave = 10;
-int stockMenuBigN = 10;
-int stockMenuPersonalizado1 = 10;
-int stockMenuPersonalizado2 = 10;
-int stockMenuPersonalizado3 = 10;
-int stockMenuPersonalizado4 = 10;
-int stockMenuPersonalizado5 = 10;
-int stockExtraPatatasTofu = 10;
-int stockExtraLatte = 10;
-int stockExtraSalsa = 10;
-
-// Nombre, Existen y Desctipcion de menus personalizados
-string nombreMenuPersonalizado1 = "", nombreMenuPersonalizado2 = "", nombreMenuPersonalizado3 = "", nombreMenuPersonalizado4 = "", nombreMenuPersonalizado5 = "";
-string descripcionMenuPersonalizado1 = "", descripcionMenuPersonalizado2 = "", descripcionMenuPersonalizado3 = "", descripcionMenuPersonalizado4 = "", descripcionMenuPersonalizado5 = "";
-bool existeMenuPersonalizado1 = false, existeMenuPersonalizado2 = false, existeMenuPersonalizado3 = false, existeMenuPersonalizado4 = false, existeMenuPersonalizado5 = false;
-
-//  stats
-int operacionesPagadas = 0;
-double recaudacionTotal = 0;
-double pedidoMayorImporte = 0;
-string clienteMayorImporte = "";
-double cajaEfectivo = 0;
-double cajaTarjeta = 0;
-
-// opciones menu
-int opcionMenuPrincipial;
-int opcionVerCarta;
-int opcionPedirCarta;
-int opcionStock;
-int opcionStockMenu;
-int opcionMenuPersonalizado;
-int opcionMenuPersonalizadoCrear;
-int opcionMenuPersonalizadoEliminar;
-int opcionMenuPersonalizadoRenombrar;
-#endregion
-#region Menu Pricipal
-Console.WriteLine("Bienvenido a charca burger app");
-
-do
-{
-    Console.WriteLine("");
-    Console.WriteLine("========Elige una opción==========");
-    Console.WriteLine("1 - Mirar Menú");
-    Console.WriteLine("2 - Hacer un pedido");
-    Console.WriteLine("3 - Crear Menú");
-    Console.WriteLine("4 - Gestionar Stock");
-    Console.WriteLine("5 - Estadísticas");
-    Console.WriteLine("0 - Salir");
-    Console.WriteLine("");
-
-    Console.Write("Selecciona una opcion: ");
-    opcionMenuPrincipial = int.Parse(Console.ReadLine()!);
-
-   
-    switch (opcionMenuPrincipial)
+class App                                                                                                                                                                                                                                                                                                                                             
+{                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               
+    static void Main()                                      
+ 
     {
-        #region 1 - Mirar Menú
-        case 1:
-            //  mirar Carta 
-            do
+        #region variables
+        //  Precios menu
+        double priceMenuMatcha = 29.99;
+        double priceMenuRedV = 34.99;
+        double priceMenuLlave = 32.99;
+        double priceMenuLotus = 19.99;
+        double priceMenuBigN = 49.99;
+
+        //  Precios  extras
+        const double priceExtraPatatasTofu = 3.50;
+        const double priceExtraLatte = 2.50;
+        const double priceExtraSalsa = 0.80;
+        const double suplementoDomicilio = 3.00;
+
+        // Stock
+        int stockMenuMacha = 10;
+        int stockMenuRedV = 10;
+        int stockMenuLlave = 10;
+        int stockMenuLotus = 10;
+        int stockMenuBigN = 10;
+        int stockExtraPatatasTofu = 10;
+        int stockExtraLatte = 10;
+        int stockExtraSalsa = 10;
+
+        // Nombre, Existen y Desctipcion de menus personalizados
+        string nombreMenuPersonalizado1 = "", nombreMenuPersonalizado2 = "", nombreMenuPersonalizado3 = "", nombreMenuPersonalizado4 = "", nombreMenuPersonalizado5 = "";
+        string descripcionMenuPersonalizado1 = "", descripcionMenuPersonalizado2 = "", descripcionMenuPersonalizado3 = "", descripcionMenuPersonalizado4 = "", descripcionMenuPersonalizado5 = "";
+        bool existeMenuPersonalizado1 = false, existeMenuPersonalizado2 = false, existeMenuPersonalizado3 = false, existeMenuPersonalizado4 = false, existeMenuPersonalizado5 = false;
+
+        // Arrays paralelos (la misma posición es el mismo producto)
+        string[] nombresMenus = { "Menu Matcha", "Red Velvet", "Menu Llave acida", "Menu Lotus", "Menu Big N" };
+        double[] preciosMenus = { priceMenuMatcha, priceMenuRedV, priceMenuLlave, priceMenuLotus, priceMenuBigN };
+        int[] stockMenus = { stockMenuMacha, stockMenuRedV, stockMenuLlave, stockMenuLotus, stockMenuBigN };
+
+        string[] nombresExtras = { "Patatas de tofu", "Bebida Café Latte", "Salsa Secreta Barrigitas" };
+        double[] preciosExtras = { priceExtraPatatasTofu, priceExtraLatte, priceExtraSalsa };
+        int[] stockExtras = { stockExtraPatatasTofu, stockExtraLatte, stockExtraSalsa };
+
+        string[] nombresModalidades = { "Recoger en el establecimiento", "Para llevar", "A domicilio" };
+        double[] suplementos = { 0, 0, suplementoDomicilio };
+
+        string[] nombresPersonalizados = { nombreMenuPersonalizado1, nombreMenuPersonalizado2, nombreMenuPersonalizado3, nombreMenuPersonalizado4, nombreMenuPersonalizado5 };
+        string[] descripciones = { descripcionMenuPersonalizado1, descripcionMenuPersonalizado2, descripcionMenuPersonalizado3, descripcionMenuPersonalizado4, descripcionMenuPersonalizado5 };
+        bool[] existen = { existeMenuPersonalizado1, existeMenuPersonalizado2, existeMenuPersonalizado3, existeMenuPersonalizado4, existeMenuPersonalizado5 };
+
+        int[] stockPersonalizados = { 10, 10, 10, 10, 10 };
+
+        // Datos de los pedidos
+        List<string> clientes = new List<string>();
+        List<double> totales = new List<double>();
+        Dictionary<int, string> justificantes = new Dictionary<int, string>();
+        int[,] informe = new int[5, 3];
+
+        // opciones menu
+        int opcionMenuPrincipial;
+        #endregion
+
+        #region Menu Pricipal
+        Console.WriteLine("Bienvenido a charca burger app");
+
+        do
+        {
+            MostrarMenuPrincipal();
+            opcionMenuPrincipial = LeerOpcion("Selecciona una opcion: ", 0, 5);
+
+            switch (opcionMenuPrincipial)
             {
-                Console.WriteLine("");
-                Console.WriteLine("======= Carta =======");
-                Console.WriteLine("1 - Menu Matcha");
-                Console.WriteLine("2 - Red Velvet");
-                Console.WriteLine("3 - Menu Llave acida");
-                Console.WriteLine("4 - Menu Lotus");
-                Console.WriteLine("5 - Menu Big N");
-                if (existeMenuPersonalizado1) Console.WriteLine($"6 - {nombreMenuPersonalizado1}");
-                if (existeMenuPersonalizado2) Console.WriteLine($"7 - {nombreMenuPersonalizado2}");
-                if (existeMenuPersonalizado3) Console.WriteLine($"8 - {nombreMenuPersonalizado3}");
-                if (existeMenuPersonalizado4) Console.WriteLine($"9 - {nombreMenuPersonalizado4}");
-                if (existeMenuPersonalizado5) Console.WriteLine($"10 - {nombreMenuPersonalizado5}");
-                Console.WriteLine("0 - Volver");
-
-                Console.Write("Selecciona una opcion: ");
-                opcionVerCarta = int.Parse(Console.ReadLine()!);
-
-                switch (opcionVerCarta)
-                {
-                    case 1:
-                        Console.WriteLine("Menu Matcha");
-                        break;
-                    case 2:
-                        Console.WriteLine("Red Velvet");
-                        break;
-                    case 3:
-                        Console.WriteLine("Menu Llave acida");
-                        break;
-                    case 4:
-                        Console.WriteLine("Menu Lotus");
-                        break;
-                    case 5:
-                        Console.WriteLine("Menu Big N");
-                        break;
-                    case 6:
-                        if (existeMenuPersonalizado1) Console.WriteLine($"{nombreMenuPersonalizado1}: {descripcionMenuPersonalizado1}");
-                        else Console.WriteLine("Opción no existente");
-                        break;
-                    case 7:
-                        if (existeMenuPersonalizado2) Console.WriteLine($"{nombreMenuPersonalizado2}: {descripcionMenuPersonalizado2}");
-                        else Console.WriteLine("Opción no existente");
-                        break;
-                    case 8:
-                        if (existeMenuPersonalizado3) Console.WriteLine($"{nombreMenuPersonalizado3}: {descripcionMenuPersonalizado3}");
-                        else Console.WriteLine("Opción no existente");
-                        break;
-                    case 9:
-                        if (existeMenuPersonalizado4) Console.WriteLine($"{nombreMenuPersonalizado4}: {descripcionMenuPersonalizado4}");
-                        else Console.WriteLine("Opción no existente");
-                        break;
-                    case 10:
-                        if (existeMenuPersonalizado5) Console.WriteLine($"{nombreMenuPersonalizado5}: {descripcionMenuPersonalizado5}");
-                        else Console.WriteLine("Opción no existente");
-                        break;
-                    case 0:
-                        Console.WriteLine("Volviendo al menú principal...");
-                        break;
-                    default:
-                        Console.WriteLine("Opción no existente");
-                        break;
-                }
-            } while (opcionVerCarta != 0);
-            break;
-            #endregion  
-        #region 2 - Hacer pedido
-        case 2:
-            {
-                //  Hacer pedido 
-                Console.Write("Nombre del cliente: ");
-                nombreCliente = Console.ReadLine()!;
-
-                do
-                {
-                    Console.WriteLine("");
-                    Console.WriteLine("======= Lista pedidos =======");
-                    Console.WriteLine($"1 - Menu Matcha = {priceMenuMatcha}€");
-                    Console.WriteLine($"2 - Red Velvet = {priceMenuRedV}€");
-                    Console.WriteLine($"3 - Menu Llave acida = {priceMenuLlave}€");
-                    Console.WriteLine($"4 - Menu Lotus = {priceMenuLotus}€");
-                    Console.WriteLine($"5 - Menu Big N = {priceMenuBigN}€");
-                    if (existeMenuPersonalizado1) Console.WriteLine($"6 - {nombreMenuPersonalizado1} (precio pendiente)");
-                    if (existeMenuPersonalizado2) Console.WriteLine($"7 - {nombreMenuPersonalizado2} (precio pendiente)");
-                    if (existeMenuPersonalizado3) Console.WriteLine($"8 - {nombreMenuPersonalizado3} (precio pendiente)");
-                    if (existeMenuPersonalizado4) Console.WriteLine($"9 - {nombreMenuPersonalizado4} (precio pendiente)");
-                    if (existeMenuPersonalizado5) Console.WriteLine($"10 - {nombreMenuPersonalizado5} (precio pendiente)");
-                    Console.WriteLine($"11 - Patatas de tofu = {priceExtraPatatasTofu}€");
-                    Console.WriteLine($"12 - Bebida Café Latte = {priceExtraLatte}€");
-                    Console.WriteLine($"13 - Salsa Secreta Barrigitas = {priceExtraSalsa}€");
-                    Console.WriteLine("99 - Acabar pedido");
-
-                    Console.Write("Elige una opción: ");
-                    opcionPedirCarta = int.Parse(Console.ReadLine()!);
-
-                    bool opcionDisponible = opcionPedirCarta >= 1 && opcionPedirCarta <= 5;
-                    if (opcionPedirCarta == 6) opcionDisponible = existeMenuPersonalizado1;
-                    if (opcionPedirCarta == 7) opcionDisponible = existeMenuPersonalizado2;
-                    if (opcionPedirCarta == 8) opcionDisponible = existeMenuPersonalizado3;
-                    if (opcionPedirCarta == 9) opcionDisponible = existeMenuPersonalizado4;
-                    if (opcionPedirCarta == 10) opcionDisponible = existeMenuPersonalizado5;
-
-                    if (opcionPedirCarta >= 11 && opcionPedirCarta <= 13)
-                    {
-                        // Extras
-                        if (opcionPedirCarta == 11)
-                        {
-                            if (extraPatatasTofu) Console.WriteLine("Ese extra ya está en el pedido (solo se puede añadir una vez)");
-                            else if (stockExtraPatatasTofu <= 0) Console.WriteLine("No hay stock de Patatas de tofu");
-                            else
-                            {
-                                extraPatatasTofu = true;
-                                Console.WriteLine("Patatas de tofu añadidas al pedido");
-                            }
-                        }
-                        else if (opcionPedirCarta == 12)
-                        {
-                            if (extraLatte) Console.WriteLine("Ese extra ya está en el pedido (solo se puede añadir una vez)");
-                            else if (stockExtraLatte <= 0) Console.WriteLine("No hay stock de Bebida Café Latte");
-                            else
-                            {
-                                extraLatte = true;
-                                Console.WriteLine("Bebida Café Latte añadida al pedido");
-                            }
-                        }
-                        else
-                        {
-                            if (extraSalsa) Console.WriteLine("Ese extra ya está en el pedido (solo se puede añadir una vez)");
-                            else if (stockExtraSalsa <= 0) Console.WriteLine("No hay stock de Salsa Secreta Barrigitas");
-                            else
-                            {
-                                extraSalsa = true;
-                                Console.WriteLine("Salsa Secreta Barrigitas añadida al pedido");
-                            }
-                        }
-                    }
-                    else if (opcionDisponible)
-                    {
-                        if (opcionPedirCarta >= 6)
-                        {
-                            Console.WriteLine("Ese menú todavía no tiene precio, no se puede pedir");
-                        }
-                        else
-                        {
-                            Console.Write("¿Cuántas unidades? ");
-                            cantidadPedirCarta = int.Parse(Console.ReadLine()!);
-
-                            //  Stock disponible 
-                            int stockLibre = 0;
-                            switch (opcionPedirCarta)
-                            {
-                                case 1: stockLibre = stockMenuMacha - menuMatcha; break;
-                                case 2: stockLibre = stockMenuRedV - menuRedV; break;
-                                case 3: stockLibre = stockMenuLlave - menuLlave; break;
-                                case 4: stockLibre = stockMenuLotus - menuLotus; break;
-                                case 5: stockLibre = stockMenuBigN - menuBigN; break;
-                            }
-
-                            if (cantidadPedirCarta <= 0)
-                            {
-                                Console.WriteLine("Error: la cantidad debe ser mayor que 0.");
-                            }
-                            else if (cantidadPedirCarta > stockLibre)
-                            {
-                                Console.WriteLine($"Stock insuficiente. Solo quedan {stockLibre} unidades disponibles");
-                            }
-                            else
-                            {
-                                switch (opcionPedirCarta)
-                                {
-                                    case 1:
-                                        menuMatcha += cantidadPedirCarta;
-                                        break;
-                                    case 2:
-                                        menuRedV += cantidadPedirCarta;
-                                        break;
-                                    case 3:
-                                        menuLlave += cantidadPedirCarta;
-                                        break;
-                                    case 4:
-                                        menuLotus += cantidadPedirCarta;
-                                        break;
-                                    case 5:
-                                        menuBigN += cantidadPedirCarta;
-                                        break;
-                                }
-                            }
-                        }
-                    }
-                    else if (opcionPedirCarta != 99)
-                    {
-                        Console.WriteLine("Opción no existente");
-                    }
-                } while (opcionPedirCarta != 99);
-
-                // totales para luego
-                totalMenu = menuMatcha + menuRedV + menuLlave + menuLotus + menuBigN;
-                priceTotal = menuMatcha * priceMenuMatcha + menuRedV * priceMenuRedV + menuLlave * priceMenuLlave + menuLotus * priceMenuLotus + menuBigN * priceMenuBigN;
-                priceTotalExtras = (extraPatatasTofu ? priceExtraPatatasTofu : 0) + (extraLatte ? priceExtraLatte : 0) + (extraSalsa ? priceExtraSalsa : 0);
-
-                if (totalMenu == 0 && !extraPatatasTofu && !extraLatte && !extraSalsa)
-                {
-                    Console.WriteLine("No has añadido ningún menú ni extra al pedido.");
+                case 1:
+                    MirarMenu(nombresMenus, nombresPersonalizados, descripciones, existen);
                     break;
-                }
-
-                // Como recojer el pedido
-                Console.WriteLine("");
-                Console.WriteLine("======= Modalidad del pedido =======");
-                Console.WriteLine("1 - Recoger en el establecimiento");
-                Console.WriteLine("2 - Para llevar");
-                Console.WriteLine($"3 - A domicilio (suplemento {suplementoDomicilio}€)");
-                do
-                {
-                    Console.WriteLine("");
-                    Console.WriteLine("Elige una opción: ");
-                    opcionModalidad = int.Parse(Console.ReadLine()!);
-                    if (opcionModalidad < 1 || opcionModalidad > 3) Console.WriteLine("Opción no válida");
-                } while (opcionModalidad < 1 || opcionModalidad > 3);
-
-                if (opcionModalidad == 1) nombreModalidad = "Recoger en el establecimiento";
-                else if (opcionModalidad == 2) nombreModalidad = "Para llevar";
-                else nombreModalidad = "A domicilio";
-
-                direccionCliente = "";
-                suplementoModalidad = 0;
-                if (opcionModalidad == 3)
-                {
-                    Console.Write("Dirección de entrega: ");
-                    direccionCliente = Console.ReadLine()!;
-                    suplementoModalidad = suplementoDomicilio;
-                }
-
-                // el maldito tiket
-                numeroOperacion++;
-                Console.WriteLine();
-                Console.WriteLine("============ TICKET DE COMPRA ============");
-                Console.WriteLine($"Operación nº: {numeroOperacion}");
-                Console.WriteLine($"Cliente: {nombreCliente}");
-                Console.WriteLine("------------------------------------------");
-                if (menuMatcha > 0)
-                    Console.WriteLine($"{menuMatcha} x Menu Matcha ({priceMenuMatcha}€) = {menuMatcha * priceMenuMatcha:F2}€");
-                if (menuRedV > 0)
-                    Console.WriteLine($"{menuRedV} x Red Velvet ({priceMenuRedV}€) = {menuRedV * priceMenuRedV:F2}€");
-                if (menuLlave > 0)
-                    Console.WriteLine($"{menuLlave} x Menu Llave acida ({priceMenuLlave}€) = {menuLlave * priceMenuLlave:F2}€");
-                if (menuLotus > 0)
-                    Console.WriteLine($"{menuLotus} x Menu Lotus ({priceMenuLotus}€) = {menuLotus * priceMenuLotus:F2}€");
-                if (menuBigN > 0)
-                    Console.WriteLine($"{menuBigN} x Menu Big N ({priceMenuBigN}€) = {menuBigN * priceMenuBigN:F2}€");
-
-                Console.WriteLine("Extras:");
-                if (!extraPatatasTofu && !extraLatte && !extraSalsa)
-                    Console.WriteLine("  Sin extras");
-                if (extraPatatasTofu)
-                    Console.WriteLine($"  Patatas de tofu ({priceExtraPatatasTofu}€)");
-                if (extraLatte)
-                    Console.WriteLine($"  Bebida Café Latte ({priceExtraLatte}€)");
-                if (extraSalsa)
-                    Console.WriteLine($"  Salsa Secreta Barrigitas ({priceExtraSalsa}€)");
-
-                Console.WriteLine("------------------------------------------");
-                Console.WriteLine($"Menús totales: {totalMenu}");
-                Console.WriteLine($"Modalidad: {nombreModalidad}");
-                if (opcionModalidad == 3)
-                    Console.WriteLine($"Dirección: {direccionCliente}");
-                Console.WriteLine($"Precio de los productos: {priceTotal:F2}€");
-                Console.WriteLine($"Precio de los extras: {priceTotalExtras:F2}€");
-                Console.WriteLine($"Subtotal: {priceTotal + priceTotalExtras:F2}€");
-
-                // Cupon descuento
-                Console.WriteLine("------------ DESCUENTO -------------------");
-                Console.Write("¿Tienes cupón? (Enter para omitir): ");
-                string cupon = Console.ReadLine()!.Trim();
-
-                double descuento = 0;
-                if (cupon.Equals(cuponValido, StringComparison.OrdinalIgnoreCase))
-                {
-                    descuento = Math.Round((priceTotal + priceTotalExtras) * porcentajeDescuento, 2);
-                    Console.WriteLine($"Cupón {cuponValido} aplicado ({porcentajeDescuento * 100:F0}%)");
-                }
-                else if (cupon != "")
-                {
-                    Console.WriteLine("Cupón no válido");
-                }
-                else
-                {
-                    Console.WriteLine("Sin cupón");
-                }
-                Console.WriteLine($"Descuento: -{descuento:F2}€");
-                Console.WriteLine($"Suplemento: {suplementoModalidad:F2}€");
-
-                double totalAPagar = Math.Round(priceTotal + priceTotalExtras - descuento + suplementoModalidad, 2);
-                Console.WriteLine("------------------------------------------");
-                Console.WriteLine($"TOTAL A PAGAR: {totalAPagar:F2}€");
-                Console.WriteLine("==========================================");
-
-                // metodo de pago
-                int opcionPago;
-                do
-                {
-                    Console.Write("Forma de pago (1 - Efectivo, 2 - Tarjeta): ");
-                    opcionPago = int.Parse(Console.ReadLine()!);
-                    if (opcionPago != 1 && opcionPago != 2)
-                    {
-                        Console.WriteLine("Opción no válida");
-                    }
-                } while (opcionPago != 1 && opcionPago != 2);
-
-                if (opcionPago == 1)
-                {
-                    // pago metalico
-                    double efectivo;
-                    do
-                    {
-                        Console.Write($"Cantidad entregada por el cliente: ");
-                        efectivo = double.Parse(Console.ReadLine()!);
-
-                        if (efectivo < totalAPagar)
-                        {
-                            Console.WriteLine($"Cantidad insuficiente. Faltan {totalAPagar - efectivo:F2}€");
-                        }
-                    } while (efectivo < totalAPagar);
-
-                    double cambio = Math.Round(efectivo - totalAPagar, 2);
-                    Console.WriteLine($"Entregado: {efectivo:F2}€");
-                    Console.WriteLine($"Cambio a devolver: {cambio:F2}€");
-                    cajaEfectivo += totalAPagar;
-                }
-                else
-                {
-                    // tarjeta
-                    Console.WriteLine($"Pago con tarjeta: cobro {totalAPagar:F2}€");
-                    Console.WriteLine($"Entregado: {totalAPagar:F2}€");
-                    Console.WriteLine($"Cambio a devolver: {0:F2}€");
-                    cajaTarjeta += totalAPagar;
-                }
-
-                Console.WriteLine("==========================================");
-                Console.WriteLine($"¡Gracias por tu compra, {nombreCliente}!");
-
-                //stats
-                operacionesPagadas++;
-                recaudacionTotal += totalAPagar;
-                if (totalAPagar > pedidoMayorImporte)
-                {
-                    pedidoMayorImporte = totalAPagar;
-                    clienteMayorImporte = nombreCliente;
-                }
-
-                // descontrar stock
-                stockMenuMacha -= menuMatcha;
-                stockMenuRedV -= menuRedV;
-                stockMenuLlave -= menuLlave;
-                stockMenuLotus -= menuLotus;
-                stockMenuBigN -= menuBigN;
-                if (extraPatatasTofu) stockExtraPatatasTofu--;
-                if (extraLatte) stockExtraLatte--;
-                if (extraSalsa) stockExtraSalsa--;
-
-                // Reset de variable para el menu
-                menuMatcha = 0;
-                menuRedV = 0;
-                menuLlave = 0;
-                menuLotus = 0;
-                menuBigN = 0;
-                cantidadPedirCarta = 0;
-                priceTotal = 0;
-                priceTotalExtras = 0;
-                totalMenu = 0;
-                extraPatatasTofu = false;
-                extraLatte = false;
-                extraSalsa = false;
-                nombreCliente = "";
-                direccionCliente = "";
-                suplementoModalidad = 0;
-
-                break;
+                case 2:
+                    HacerPedido(nombresMenus, preciosMenus, stockMenus, nombresExtras, preciosExtras,
+                        stockExtras, nombresModalidades, suplementos, clientes, totales, justificantes, informe);
+                    break;
+                case 3:
+                    CrearMenus(nombresPersonalizados, descripciones, existen);
+                    break;
+                case 4:
+                    GestionStock(stockMenus, stockExtras, stockPersonalizados, nombresPersonalizados, existen);
+                    break;
+                case 5:
+                    Estadisticas(clientes, totales);
+                    break;
+                case 0:
+                    Console.WriteLine("¡Hasta luego! Gracias por usar charca burger app.");
+                    break;
+                default:
+                    Console.WriteLine("Esta opción todavía está pendiente.");
+                    break;
             }
+        } while (opcionMenuPrincipial != 0);
         #endregion
-        #region 3 - Crear menus
-        case 3:
-            // ===== Crear menú =====
-            do
+    }
+
+    #region Lectura de datos
+    static string LeerTexto(string mensaje)
+    {
+        Console.Write(mensaje);
+        return Console.ReadLine()!.Trim();
+    }
+
+    static string LeerTextoObligatorio(string mensaje)
+    {
+        string texto = LeerTexto(mensaje);
+        while (texto == "")
+        {
+            Console.WriteLine("Este dato es obligatorio.");
+            texto = LeerTexto(mensaje);
+        }
+        return texto;
+    }
+
+    static int LeerOpcion(string mensaje, int minimo, int maximo)
+    {
+        int opcion = int.Parse(LeerTextoObligatorio(mensaje));
+        while (opcion < minimo || opcion > maximo)
+        {
+            Console.WriteLine("Opción no válida");
+            opcion = int.Parse(LeerTextoObligatorio(mensaje));
+        }
+        return opcion;
+    }
+
+    static void MostrarMenuPrincipal()
+    {
+        Console.WriteLine("\n========Elige una opción==========");
+        Console.WriteLine("1 - Mirar Menú");
+        Console.WriteLine("2 - Hacer un pedido");
+        Console.WriteLine("3 - Crear Menú");
+        Console.WriteLine("4 - Gestionar Stock");
+        Console.WriteLine("5 - Estadísticas");
+        Console.WriteLine("0 - Salir");
+    }
+
+    static void MostrarCatalogo(string[] nombres, double[] precios)
+    {
+        for (int i = 0; i < nombres.Length; i++)
+        {
+            Console.WriteLine($"{i + 1} - {nombres[i]} = {precios[i]:F2}€");
+        }
+    }
+    #endregion
+
+    #region 1 - Mirar Menú
+    static void MirarMenu(string[] nombresMenus, string[] nombresPersonalizados,
+        string[] descripciones, bool[] existen)
+    {
+        int opcionVerCarta;
+        do
+        {
+            Console.WriteLine("\n======= Carta =======");
+            for (int i = 0; i < nombresMenus.Length; i++)
             {
-                Console.WriteLine("====================");
-                Console.WriteLine("Creacion de Menus");
-                Console.WriteLine("====================");
-                Console.WriteLine("1 - Crear nuevo menu");
-                Console.WriteLine("2 - Eliminar menu");
-                Console.WriteLine("3 - Editar menu (nombre e ingredientes)");
-                Console.WriteLine("0 - Volver");
-
-                Console.Write("Elige una opción: ");
-                opcionMenuPersonalizado = int.Parse(Console.ReadLine()!);
-
-                switch (opcionMenuPersonalizado)
-                {
-                    case 1:
-                        do
-                        {
-                            Console.WriteLine("====================");
-                            Console.WriteLine("Crear menu");
-                            Console.WriteLine("====================");
-                            Console.WriteLine("1 - Menu personalizado 1");
-                            Console.WriteLine("2 - Menu personalizado 2");
-                            Console.WriteLine("3 - Menu personalizado 3");
-                            Console.WriteLine("4 - Menu personalizado 4");
-                            Console.WriteLine("5 - Menu personalizado 5");
-                            Console.WriteLine("0 - Volver");
-
-                            Console.Write("Elige una opción: ");
-                            opcionMenuPersonalizadoCrear = int.Parse(Console.ReadLine()!);
-
-                            switch (opcionMenuPersonalizadoCrear)
-                            {
-                                case 1:
-                                    if (existeMenuPersonalizado1)
-                                    {
-                                        Console.WriteLine($"Ya existe el menu: {nombreMenuPersonalizado1}, si quieres eliminarlo, hazlo desde el menu anterior");
-                                    }
-                                    else
-                                    {
-                                        Console.Write("Nombra el menu 1: ");
-                                        nombreMenuPersonalizado1 = Console.ReadLine()!;
-                                        Console.Write("Describe los ingredientes: ");
-                                        descripcionMenuPersonalizado1 = Console.ReadLine()!;
-                                        existeMenuPersonalizado1 = true;
-                                        Console.WriteLine("Menu creado correctamente");
-                                    }
-                                    break;
-
-                                case 2:
-                                    if (existeMenuPersonalizado2)
-                                    {
-                                        Console.WriteLine($"Ya existe el menu: {nombreMenuPersonalizado2}, si quieres eliminarlo, hazlo desde el menu anterior");
-                                    }
-                                    else
-                                    {
-                                        Console.Write("Nombra el menu 2: ");
-                                        nombreMenuPersonalizado2 = Console.ReadLine()!;
-                                        Console.Write("Describe los ingredientes: ");
-                                        descripcionMenuPersonalizado2 = Console.ReadLine()!;
-                                        existeMenuPersonalizado2 = true;
-                                        Console.WriteLine("Menu creado correctamente");
-                                    }
-                                    break;
-
-                                case 3:
-                                    if (existeMenuPersonalizado3)
-                                    {
-                                        Console.WriteLine($"Ya existe el menu: {nombreMenuPersonalizado3}, si quieres eliminarlo, hazlo desde el menu anterior");
-                                    }
-                                    else
-                                    {
-                                        Console.Write("Nombra el menu 3: ");
-                                        nombreMenuPersonalizado3 = Console.ReadLine()!;
-                                        Console.Write("Describe los ingredientes: ");
-                                        descripcionMenuPersonalizado3 = Console.ReadLine()!;
-                                        existeMenuPersonalizado3 = true;
-                                        Console.WriteLine("Menu creado correctamente");
-                                    }
-                                    break;
-
-                                case 4:
-                                    if (existeMenuPersonalizado4)
-                                    {
-                                        Console.WriteLine($"Ya existe el menu: {nombreMenuPersonalizado4}, si quieres eliminarlo, hazlo desde el menu anterior");
-                                    }
-                                    else
-                                    {
-                                        Console.Write("Nombra el menu 4: ");
-                                        nombreMenuPersonalizado4 = Console.ReadLine()!;
-                                        Console.Write("Describe los ingredientes: ");
-                                        descripcionMenuPersonalizado4 = Console.ReadLine()!;
-                                        existeMenuPersonalizado4 = true;
-                                        Console.WriteLine("Menu creado correctamente");
-                                    }
-                                    break;
-
-                                case 5:
-                                    if (existeMenuPersonalizado5)
-                                    {
-                                        Console.WriteLine($"Ya existe el menu: {nombreMenuPersonalizado5}, si quieres eliminarlo, hazlo desde el menu anterior");
-                                    }
-                                    else
-                                    {
-                                        Console.Write("Nombra el menu 5: ");
-                                        nombreMenuPersonalizado5 = Console.ReadLine()!;
-                                        Console.Write("Describe los ingredientes: ");
-                                        descripcionMenuPersonalizado5 = Console.ReadLine()!;
-                                        existeMenuPersonalizado5 = true;
-                                        Console.WriteLine("Menu creado correctamente");
-                                    }
-                                    break;
-
-                                case 0:
-                                    break;
-
-                                default:
-                                    Console.WriteLine("Opción no existente");
-                                    break;
-                            }
-                        } while (opcionMenuPersonalizadoCrear != 0);
-                        break;
-
-                    case 2:
-                        do
-                        {
-                            Console.WriteLine("====================");
-                            Console.WriteLine("Eliminar menu");
-                            Console.WriteLine("====================");
-                            Console.WriteLine("1 - Menu personalizado 1");
-                            Console.WriteLine("2 - Menu personalizado 2");
-                            Console.WriteLine("3 - Menu personalizado 3");
-                            Console.WriteLine("4 - Menu personalizado 4");
-                            Console.WriteLine("5 - Menu personalizado 5");
-                            Console.WriteLine("0 - Volver");
-
-                            Console.Write("Elige una opción: ");
-                            opcionMenuPersonalizadoEliminar = int.Parse(Console.ReadLine()!);
-
-                            switch (opcionMenuPersonalizadoEliminar)
-                            {
-                                case 1:
-                                    if (existeMenuPersonalizado1)
-                                    {
-                                        existeMenuPersonalizado1 = false;
-                                        nombreMenuPersonalizado1 = "";
-                                        descripcionMenuPersonalizado1 = "";
-                                        Console.WriteLine("Menu eliminado correctamente");
-                                    }
-                                    else
-                                    {
-                                        Console.WriteLine("El menu 1 no existe");
-                                    }
-                                    break;
-
-                                case 2:
-                                    if (existeMenuPersonalizado2)
-                                    {
-                                        existeMenuPersonalizado2 = false;
-                                        nombreMenuPersonalizado2 = "";
-                                        descripcionMenuPersonalizado2 = "";
-                                        Console.WriteLine("Menu eliminado correctamente");
-                                    }
-                                    else
-                                    {
-                                        Console.WriteLine("El menu 2 no existe");
-                                    }
-                                    break;
-
-                                case 3:
-                                    if (existeMenuPersonalizado3)
-                                    {
-                                        existeMenuPersonalizado3 = false;
-                                        nombreMenuPersonalizado3 = "";
-                                        descripcionMenuPersonalizado3 = "";
-                                        Console.WriteLine("Menu eliminado correctamente");
-                                    }
-                                    else
-                                    {
-                                        Console.WriteLine("El menu 3 no existe");
-                                    }
-                                    break;
-
-                                case 4:
-                                    if (existeMenuPersonalizado4)
-                                    {
-                                        existeMenuPersonalizado4 = false;
-                                        nombreMenuPersonalizado4 = "";
-                                        descripcionMenuPersonalizado4 = "";
-                                        Console.WriteLine("Menu eliminado correctamente");
-                                    }
-                                    else
-                                    {
-                                        Console.WriteLine("El menu 4 no existe");
-                                    }
-                                    break;
-
-                                case 5:
-                                    if (existeMenuPersonalizado5)
-                                    {
-                                        existeMenuPersonalizado5 = false;
-                                        nombreMenuPersonalizado5 = "";
-                                        descripcionMenuPersonalizado5 = "";
-                                        Console.WriteLine("Menu eliminado correctamente");
-                                    }
-                                    else
-                                    {
-                                        Console.WriteLine("El menu 5 no existe");
-                                    }
-                                    break;
-
-                                case 0:
-                                    break;
-
-                                default:
-                                    Console.WriteLine("Opción no existente");
-                                    break;
-                            }
-                        } while (opcionMenuPersonalizadoEliminar != 0);
-                        break;
-
-                    case 3:
-                        do
-                        {
-                            Console.WriteLine("====================");
-                            Console.WriteLine("Editar menu");
-                            Console.WriteLine("====================");
-                            Console.WriteLine("1 - Menu personalizado 1");
-                            Console.WriteLine("2 - Menu personalizado 2");
-                            Console.WriteLine("3 - Menu personalizado 3");
-                            Console.WriteLine("4 - Menu personalizado 4");
-                            Console.WriteLine("5 - Menu personalizado 5");
-                            Console.WriteLine("0 - Volver");
-
-                            Console.Write("Elige una opción: ");
-                            opcionMenuPersonalizadoRenombrar = int.Parse(Console.ReadLine()!);
-
-                            switch (opcionMenuPersonalizadoRenombrar)
-                            {
-                                case 1:
-                                    if (existeMenuPersonalizado1)
-                                    {
-                                        Console.WriteLine($"Ingredientes actuales: {descripcionMenuPersonalizado1}");
-                                        Console.Write($"Nuevo nombre para {nombreMenuPersonalizado1}: ");
-                                        nombreMenuPersonalizado1 = Console.ReadLine()!;
-                                        Console.Write("Nuevos ingredientes: ");
-                                        descripcionMenuPersonalizado1 = Console.ReadLine()!;
-                                        Console.WriteLine("Menu actualizado correctamente");
-                                    }
-                                    else
-                                    {
-                                        Console.WriteLine("El menu 1 no existe");
-                                    }
-                                    break;
-
-                                case 2:
-                                    if (existeMenuPersonalizado2)
-                                    {
-                                        Console.WriteLine($"Ingredientes actuales: {descripcionMenuPersonalizado2}");
-                                        Console.Write($"Nuevo nombre para {nombreMenuPersonalizado2}: ");
-                                        nombreMenuPersonalizado2 = Console.ReadLine()!;
-                                        Console.Write("Nuevos ingredientes: ");
-                                        descripcionMenuPersonalizado2 = Console.ReadLine()!;
-                                        Console.WriteLine("Menu actualizado correctamente");
-                                    }
-                                    else
-                                    {
-                                        Console.WriteLine("El menu 2 no existe");
-                                    }
-                                    break;
-
-                                case 3:
-                                    if (existeMenuPersonalizado3)
-                                    {
-                                        Console.WriteLine($"Ingredientes actuales: {descripcionMenuPersonalizado3}");
-                                        Console.Write($"Nuevo nombre para {nombreMenuPersonalizado3}: ");
-                                        nombreMenuPersonalizado3 = Console.ReadLine()!;
-                                        Console.Write("Nuevos ingredientes: ");
-                                        descripcionMenuPersonalizado3 = Console.ReadLine()!;
-                                        Console.WriteLine("Menu actualizado correctamente");
-                                    }
-                                    else
-                                    {
-                                        Console.WriteLine("El menu 3 no existe");
-                                    }
-                                    break;
-
-                                case 4:
-                                    if (existeMenuPersonalizado4)
-                                    {
-                                        Console.WriteLine($"Ingredientes actuales: {descripcionMenuPersonalizado4}");
-                                        Console.Write($"Nuevo nombre para {nombreMenuPersonalizado4}: ");
-                                        nombreMenuPersonalizado4 = Console.ReadLine()!;
-                                        Console.Write("Nuevos ingredientes: ");
-                                        descripcionMenuPersonalizado4 = Console.ReadLine()!;
-                                        Console.WriteLine("Menu actualizado correctamente");
-                                    }
-                                    else
-                                    {
-                                        Console.WriteLine("El menu 4 no existe");
-                                    }
-                                    break;
-
-                                case 5:
-                                    if (existeMenuPersonalizado5)
-                                    {
-                                        Console.WriteLine($"Ingredientes actuales: {descripcionMenuPersonalizado5}");
-                                        Console.Write($"Nuevo nombre para {nombreMenuPersonalizado5}: ");
-                                        nombreMenuPersonalizado5 = Console.ReadLine()!;
-                                        Console.Write("Nuevos ingredientes: ");
-                                        descripcionMenuPersonalizado5 = Console.ReadLine()!;
-                                        Console.WriteLine("Menu actualizado correctamente");
-                                    }
-                                    else
-                                    {
-                                        Console.WriteLine("El menu 5 no existe");
-                                    }
-                                    break;
-
-                                case 0:
-                                    break;
-
-                                default:
-                                    Console.WriteLine("Opción no existente");
-                                    break;
-                            }
-                        } while (opcionMenuPersonalizadoRenombrar != 0);
-                        break;
-
-                    case 0:
-                        break;
-
-                    default:
-                        Console.WriteLine("Opción no existente");
-                        break;
-                }
-            } while (opcionMenuPersonalizado != 0);
-            break;
-        #endregion
-        #region 4 - Gestion stock
-        case 4:
-            // Gestionar stock 
-            do
+                Console.WriteLine($"{i + 1} - {nombresMenus[i]}");
+            }
+            for (int i = 0; i < existen.Length; i++)
             {
-                Console.WriteLine("");
-                Console.WriteLine("====================");
-                Console.WriteLine("Stock menus");
-                Console.WriteLine("====================");
-                Console.WriteLine($"1 - Menu Matcha ---{stockMenuMacha} Restantes");
-                Console.WriteLine($"2 - Menu Red Velvet ---{stockMenuRedV} Restantes");
-                Console.WriteLine($"3 - Menu Lotus ---{stockMenuLotus} Restantes");
-                Console.WriteLine($"4 - Menu Llave Acida ---{stockMenuLlave} Restantes");
-                Console.WriteLine($"5 - Menu Big N ---{stockMenuBigN} Restantes");
-                if (existeMenuPersonalizado1) Console.WriteLine($"6 - {nombreMenuPersonalizado1} ---{stockMenuPersonalizado1} Restantes");
-                if (existeMenuPersonalizado2) Console.WriteLine($"7 - {nombreMenuPersonalizado2} ---{stockMenuPersonalizado2} Restantes");
-                if (existeMenuPersonalizado3) Console.WriteLine($"8 - {nombreMenuPersonalizado3} ---{stockMenuPersonalizado3} Restantes");
-                if (existeMenuPersonalizado4) Console.WriteLine($"9 - {nombreMenuPersonalizado4} ---{stockMenuPersonalizado4} Restantes");
-                if (existeMenuPersonalizado5) Console.WriteLine($"10 - {nombreMenuPersonalizado5} ---{stockMenuPersonalizado5} Restantes");
-                Console.WriteLine($"11 - Patatas de tofu ---{stockExtraPatatasTofu} Restantes");
-                Console.WriteLine($"12 - Bebida Café Latte ---{stockExtraLatte} Restantes");
-                Console.WriteLine($"13 - Salsa Secreta Barrigitas ---{stockExtraSalsa} Restantes");
-                Console.WriteLine("0 - Volver");
-
-                Console.Write("Selecciona una opcion: ");
-                opcionStock = int.Parse(Console.ReadLine()!);
-
-                bool opcionStockDisponible = opcionStock >= 1 && opcionStock <= 5;
-                if (opcionStock == 6) opcionStockDisponible = existeMenuPersonalizado1;
-                if (opcionStock == 7) opcionStockDisponible = existeMenuPersonalizado2;
-                if (opcionStock == 8) opcionStockDisponible = existeMenuPersonalizado3;
-                if (opcionStock == 9) opcionStockDisponible = existeMenuPersonalizado4;
-                if (opcionStock == 10) opcionStockDisponible = existeMenuPersonalizado5;
-                if (opcionStock >= 11 && opcionStock <= 13) opcionStockDisponible = true;
-
-                if (opcionStockDisponible)
+                if (existen[i])
                 {
-                    switch (opcionStock)
-                    {
-                        case 1:
-                            Console.WriteLine("====================");
-                            Console.WriteLine("Gestion de stock Menu Matcha");
-                            Console.WriteLine("====================");
-                            Console.WriteLine("1 - Agregar");
-                            Console.WriteLine("2 - Restar");
-                            Console.WriteLine("0 - Volver");
-
-                            Console.Write("Selecciona una opcion: ");
-                            opcionStockMenu = int.Parse(Console.ReadLine()!);
-
-                            if (opcionStockMenu == 1)
-                            {
-                                Console.Write("Selecciona una cantidad a agregar: ");
-                                stockMenuMacha += int.Parse(Console.ReadLine()!);
-                                Console.WriteLine("Cantidad agregada correctamente");
-                            }
-                            else if (opcionStockMenu == 2)
-                            {
-                                Console.Write("Selecciona una cantidad a restar: ");
-                                stockMenuMacha -= int.Parse(Console.ReadLine()!);
-                                Console.WriteLine("Cantidad restada correctamente");
-                            }
-                            break;
-
-                        case 2:
-                            Console.WriteLine("====================");
-                            Console.WriteLine("Gestion de stock Menu Red Velvet");
-                            Console.WriteLine("====================");
-                            Console.WriteLine("1 - Agregar");
-                            Console.WriteLine("2 - Restar");
-                            Console.WriteLine("0 - Volver");
-
-                            Console.Write("Selecciona una opcion: ");
-                            opcionStockMenu = int.Parse(Console.ReadLine()!);
-
-                            if (opcionStockMenu == 1)
-                            {
-                                Console.Write("Selecciona una cantidad a agregar: ");
-                                stockMenuRedV += int.Parse(Console.ReadLine()!);
-                                Console.WriteLine("Cantidad agregada correctamente");
-                            }
-                            else if (opcionStockMenu == 2)
-                            {
-                                Console.Write("Selecciona una cantidad a restar: ");
-                                stockMenuRedV -= int.Parse(Console.ReadLine()!);
-                                Console.WriteLine("Cantidad restada correctamente");
-                            }
-                            break;
-
-                        case 3:
-                            Console.WriteLine("====================");
-                            Console.WriteLine("Gestion de stock Menu Lotus");
-                            Console.WriteLine("====================");
-                            Console.WriteLine("1 - Agregar");
-                            Console.WriteLine("2 - Restar");
-                            Console.WriteLine("0 - Volver");
-
-                            Console.Write("Selecciona una opcion: ");
-                            opcionStockMenu = int.Parse(Console.ReadLine()!);
-
-                            if (opcionStockMenu == 1)
-                            {
-                                Console.Write("Selecciona una cantidad a agregar: ");
-                                stockMenuLotus += int.Parse(Console.ReadLine()!);
-                                Console.WriteLine("Cantidad agregada correctamente");
-                            }
-                            else if (opcionStockMenu == 2)
-                            {
-                                Console.Write("Selecciona una cantidad a restar: ");
-                                stockMenuLotus -= int.Parse(Console.ReadLine()!);
-                                Console.WriteLine("Cantidad restada correctamente");
-                            }
-                            break;
-
-                        case 4:
-                            Console.WriteLine("====================");
-                            Console.WriteLine("Gestion de stock Menu Llave Acida");
-                            Console.WriteLine("====================");
-                            Console.WriteLine("1 - Agregar");
-                            Console.WriteLine("2 - Restar");
-                            Console.WriteLine("0 - Volver");
-
-                            Console.Write("Selecciona una opcion: ");
-                            opcionStockMenu = int.Parse(Console.ReadLine()!);
-
-                            if (opcionStockMenu == 1)
-                            {
-                                Console.Write("Selecciona una cantidad a agregar: ");
-                                stockMenuLlave += int.Parse(Console.ReadLine()!);
-                                Console.WriteLine("Cantidad agregada correctamente");
-                            }
-                            else if (opcionStockMenu == 2)
-                            {
-                                Console.Write("Selecciona una cantidad a restar: ");
-                                stockMenuLlave -= int.Parse(Console.ReadLine()!);
-                                Console.WriteLine("Cantidad restada correctamente");
-                            }
-                            break;
-
-                        case 5:
-                            Console.WriteLine("====================");
-                            Console.WriteLine("Gestion de stock Menu Big N");
-                            Console.WriteLine("====================");
-                            Console.WriteLine("1 - Agregar");
-                            Console.WriteLine("2 - Restar");
-                            Console.WriteLine("0 - Volver");
-
-                            Console.Write("Selecciona una opcion: ");
-                            opcionStockMenu = int.Parse(Console.ReadLine()!);
-
-                            if (opcionStockMenu == 1)
-                            {
-                                Console.Write("Selecciona una cantidad a agregar: ");
-                                stockMenuBigN += int.Parse(Console.ReadLine()!);
-                                Console.WriteLine("Cantidad agregada correctamente");
-                            }
-                            else if (opcionStockMenu == 2)
-                            {
-                                Console.Write("Selecciona una cantidad a restar: ");
-                                stockMenuBigN -= int.Parse(Console.ReadLine()!);
-                                Console.WriteLine("Cantidad restada correctamente");
-                            }
-                            break;
-
-                        case 6:
-                            Console.WriteLine("====================");
-                            Console.WriteLine($"Gestion de stock Menu {nombreMenuPersonalizado1}");
-                            Console.WriteLine("====================");
-                            Console.WriteLine("1 - Agregar");
-                            Console.WriteLine("2 - Restar");
-                            Console.WriteLine("0 - Volver");
-
-                            Console.Write("Selecciona una opcion: ");
-                            opcionStockMenu = int.Parse(Console.ReadLine()!);
-
-                            if (opcionStockMenu == 1)
-                            {
-                                Console.Write("Selecciona una cantidad a agregar: ");
-                                stockMenuPersonalizado1 += int.Parse(Console.ReadLine()!);
-                                Console.WriteLine("Cantidad agregada correctamente");
-                            }
-                            else if (opcionStockMenu == 2)
-                            {
-                                Console.Write("Selecciona una cantidad a restar: ");
-                                stockMenuPersonalizado1 -= int.Parse(Console.ReadLine()!);
-                                Console.WriteLine("Cantidad restada correctamente");
-                            }
-                            break;
-
-                        case 7:
-                            Console.WriteLine("====================");
-                            Console.WriteLine($"Gestion de stock Menu {nombreMenuPersonalizado2}");
-                            Console.WriteLine("====================");
-                            Console.WriteLine("1 - Agregar");
-                            Console.WriteLine("2 - Restar");
-                            Console.WriteLine("0 - Volver");
-
-                            Console.Write("Selecciona una opcion: ");
-                            opcionStockMenu = int.Parse(Console.ReadLine()!);
-
-                            if (opcionStockMenu == 1)
-                            {
-                                Console.Write("Selecciona una cantidad a agregar: ");
-                                stockMenuPersonalizado2 += int.Parse(Console.ReadLine()!);
-                                Console.WriteLine("Cantidad agregada correctamente");
-                            }
-                            else if (opcionStockMenu == 2)
-                            {
-                                Console.Write("Selecciona una cantidad a restar: ");
-                                stockMenuPersonalizado2 -= int.Parse(Console.ReadLine()!);
-                                Console.WriteLine("Cantidad restada correctamente");
-                            }
-                            break;
-
-                        case 8:
-                            Console.WriteLine("====================");
-                            Console.WriteLine($"Gestion de stock Menu {nombreMenuPersonalizado3}");
-                            Console.WriteLine("====================");
-                            Console.WriteLine("1 - Agregar");
-                            Console.WriteLine("2 - Restar");
-                            Console.WriteLine("0 - Volver");
-
-                            Console.Write("Selecciona una opcion: ");
-                            opcionStockMenu = int.Parse(Console.ReadLine()!);
-
-                            if (opcionStockMenu == 1)
-                            {
-                                Console.Write("Selecciona una cantidad a agregar: ");
-                                stockMenuPersonalizado3 += int.Parse(Console.ReadLine()!);
-                                Console.WriteLine("Cantidad agregada correctamente");
-                            }
-                            else if (opcionStockMenu == 2)
-                            {
-                                Console.Write("Selecciona una cantidad a restar: ");
-                                stockMenuPersonalizado3 -= int.Parse(Console.ReadLine()!);
-                                Console.WriteLine("Cantidad restada correctamente");
-                            }
-                            break;
-
-                        case 9:
-                            Console.WriteLine("====================");
-                            Console.WriteLine($"Gestion de stock Menu {nombreMenuPersonalizado4}");
-                            Console.WriteLine("====================");
-                            Console.WriteLine("1 - Agregar");
-                            Console.WriteLine("2 - Restar");
-                            Console.WriteLine("0 - Volver");
-
-                            Console.Write("Selecciona una opcion: ");
-                            opcionStockMenu = int.Parse(Console.ReadLine()!);
-
-                            if (opcionStockMenu == 1)
-                            {
-                                Console.Write("Selecciona una cantidad a agregar: ");
-                                stockMenuPersonalizado4 += int.Parse(Console.ReadLine()!);
-                                Console.WriteLine("Cantidad agregada correctamente");
-                            }
-                            else if (opcionStockMenu == 2)
-                            {
-                                Console.Write("Selecciona una cantidad a restar: ");
-                                stockMenuPersonalizado4 -= int.Parse(Console.ReadLine()!);
-                                Console.WriteLine("Cantidad restada correctamente");
-                            }
-                            break;
-
-                        case 10:
-                            Console.WriteLine("====================");
-                            Console.WriteLine($"Gestion de stock Menu {nombreMenuPersonalizado5}");
-                            Console.WriteLine("====================");
-                            Console.WriteLine("1 - Agregar");
-                            Console.WriteLine("2 - Restar");
-                            Console.WriteLine("0 - Volver");
-
-                            Console.Write("Selecciona una opcion: ");
-                            opcionStockMenu = int.Parse(Console.ReadLine()!);
-
-                            if (opcionStockMenu == 1)
-                            {
-                                Console.Write("Selecciona una cantidad a agregar: ");
-                                stockMenuPersonalizado5 += int.Parse(Console.ReadLine()!);
-                                Console.WriteLine("Cantidad agregada correctamente");
-                            }
-                            else if (opcionStockMenu == 2)
-                            {
-                                Console.Write("Selecciona una cantidad a restar: ");
-                                stockMenuPersonalizado5 -= int.Parse(Console.ReadLine()!);
-                                Console.WriteLine("Cantidad restada correctamente");
-                            }
-                            break;
-
-                        case 11:
-                            Console.WriteLine("====================");
-                            Console.WriteLine("Gestion de stock Patatas de tofu");
-                            Console.WriteLine("====================");
-                            Console.WriteLine("1 - Agregar");
-                            Console.WriteLine("2 - Restar");
-                            Console.WriteLine("0 - Volver");
-
-                            Console.Write("Selecciona una opcion: ");
-                            opcionStockMenu = int.Parse(Console.ReadLine()!);
-
-                            if (opcionStockMenu == 1)
-                            {
-                                Console.Write("Selecciona una cantidad a agregar: ");
-                                stockExtraPatatasTofu += int.Parse(Console.ReadLine()!);
-                                Console.WriteLine("Cantidad agregada correctamente");
-                            }
-                            else if (opcionStockMenu == 2)
-                            {
-                                Console.Write("Selecciona una cantidad a restar: ");
-                                stockExtraPatatasTofu -= int.Parse(Console.ReadLine()!);
-                                Console.WriteLine("Cantidad restada correctamente");
-                            }
-                            break;
-
-                        case 12:
-                            Console.WriteLine("====================");
-                            Console.WriteLine("Gestion de stock Bebida Café Latte");
-                            Console.WriteLine("====================");
-                            Console.WriteLine("1 - Agregar");
-                            Console.WriteLine("2 - Restar");
-                            Console.WriteLine("0 - Volver");
-
-                            Console.Write("Selecciona una opcion: ");
-                            opcionStockMenu = int.Parse(Console.ReadLine()!);
-
-                            if (opcionStockMenu == 1)
-                            {
-                                Console.Write("Selecciona una cantidad a agregar: ");
-                                stockExtraLatte += int.Parse(Console.ReadLine()!);
-                                Console.WriteLine("Cantidad agregada correctamente");
-                            }
-                            else if (opcionStockMenu == 2)
-                            {
-                                Console.Write("Selecciona una cantidad a restar: ");
-                                stockExtraLatte -= int.Parse(Console.ReadLine()!);
-                                Console.WriteLine("Cantidad restada correctamente");
-                            }
-                            break;
-
-                        case 13:
-                            Console.WriteLine("====================");
-                            Console.WriteLine("Gestion de stock Salsa Secreta Barrigitas");
-                            Console.WriteLine("====================");
-                            Console.WriteLine("1 - Agregar");
-                            Console.WriteLine("2 - Restar");
-                            Console.WriteLine("0 - Volver");
-
-                            Console.Write("Selecciona una opcion: ");
-                            opcionStockMenu = int.Parse(Console.ReadLine()!);
-
-                            if (opcionStockMenu == 1)
-                            {
-                                Console.Write("Selecciona una cantidad a agregar: ");
-                                stockExtraSalsa += int.Parse(Console.ReadLine()!);
-                                Console.WriteLine("Cantidad agregada correctamente");
-                            }
-                            else if (opcionStockMenu == 2)
-                            {
-                                Console.Write("Selecciona una cantidad a restar: ");
-                                stockExtraSalsa -= int.Parse(Console.ReadLine()!);
-                                Console.WriteLine("Cantidad restada correctamente");
-                            }
-                            break;
-                    }
+                    Console.WriteLine($"{i + 6} - {nombresPersonalizados[i]}");
                 }
-                else if (opcionStock != 0)
-                {
-                    Console.WriteLine("Opción no existente");
-                }
-            } while (opcionStock != 0);
-            break;
-#endregion
-        #region 5 - Estadisticas compra
-        case 5:
-            // stats compra
-            Console.WriteLine("======= Estadísticas =======");
-            Console.WriteLine($"Número de operaciones pagadas: {operacionesPagadas}");
-            Console.WriteLine($"Recaudación total: {recaudacionTotal:F2}€");
-            if (operacionesPagadas > 0)
+            }
+            Console.WriteLine("0 - Volver");
+
+            opcionVerCarta = LeerOpcion("Selecciona una opcion: ", 0, 10);
+
+            if (opcionVerCarta >= 1 && opcionVerCarta <= 5)
             {
-                Console.WriteLine($"Media de gasto por pedido: {recaudacionTotal / operacionesPagadas:F2}€");
-                Console.WriteLine($"Pedido de mayor importe: {pedidoMayorImporte:F2}€");
-                Console.WriteLine($"Cliente de ese pedido: {clienteMayorImporte}");
+                Console.WriteLine(nombresMenus[opcionVerCarta - 1]);
+            }
+            else if (opcionVerCarta >= 6 && existen[opcionVerCarta - 6])
+            {
+                Console.WriteLine($"{nombresPersonalizados[opcionVerCarta - 6]}: {descripciones[opcionVerCarta - 6]}");
+            }
+            else if (opcionVerCarta != 0)
+            {
+                Console.WriteLine("Opción no existente");
+            }
+        } while (opcionVerCarta != 0);
+    }
+    #endregion
+
+    #region 2 - Hacer pedido
+    static void HacerPedido(string[] nombresMenus, double[] preciosMenus, int[] stockMenus,
+        string[] nombresExtras, double[] preciosExtras, int[] stockExtras,
+        string[] nombresModalidades, double[] suplementos,
+        List<string> clientes, List<double> totales, Dictionary<int, string> justificantes, int[,] informe)
+    {
+        string nombreCliente = LeerTextoObligatorio("Nombre del cliente: ");
+
+        Console.WriteLine("\n======= Lista pedidos =======");
+        MostrarCatalogo(nombresMenus, preciosMenus);
+        int menu = LeerOpcion("Elige un menú: ", 1, 5) - 1;
+        if (stockMenus[menu] <= 0)
+        {
+            Console.WriteLine("No hay stock de ese menú.");
+            return;
+        }
+        int cantidad = LeerOpcion($"¿Cuántas unidades? (máximo {stockMenus[menu]}): ", 1, stockMenus[menu]);
+        double priceTotal = preciosMenus[menu] * cantidad;
+
+        ArrayList extrasElegidos = ElegirExtras(nombresExtras, preciosExtras, stockExtras, priceTotal);
+        double priceTotalExtras = SumarExtras(extrasElegidos, preciosExtras);
+
+        Console.WriteLine("\n======= Modalidad del pedido =======");
+        MostrarCatalogo(nombresModalidades, suplementos);
+        int modalidad = LeerOpcion("Elige una opción: ", 1, 3) - 1;
+        string direccionCliente = "";
+        if (modalidad == 2)
+        {
+            direccionCliente = LeerTextoObligatorio("Dirección de entrega: ");
+        }
+
+        string cupon = LeerTexto("¿Tienes cupón? (Enter para omitir): ");
+        double descuento = CalcularDescuento(priceTotal + priceTotalExtras, cupon);
+        double totalAPagar = Math.Round(priceTotal + priceTotalExtras - descuento + suplementos[modalidad], 2);
+
+        string ticket = $"\n{cantidad} x {nombresMenus[menu]} = {priceTotal:F2}€\nExtras:\n";
+        foreach (int i in extrasElegidos)
+        {
+            ticket += $"  {nombresExtras[i]} ({preciosExtras[i]:F2}€)\n";
+        }
+        ticket += $"Descuento: -{descuento:F2}€\nSuplemento: {suplementos[modalidad]:F2}€\n";
+        ticket += $"TOTAL A PAGAR: {totalAPagar:F2}€";
+        Console.WriteLine(ticket);
+
+        if (LeerOpcion("1 - Confirmar, 2 - Cancelar: ", 1, 2) == 2)
+        {
+            return;
+        }
+
+        int opcionPago = LeerOpcion("Forma de pago (1 - Efectivo, 2 - Tarjeta): ", 1, 2);
+        double entregado = totalAPagar;
+        if (opcionPago == 1)
+        {
+            entregado = ValidarPago(totalAPagar);
+        }
+        double cambio = Math.Round(entregado - totalAPagar, 2);
+
+        // Guardar el pedido
+        int numeroOperacion = totales.Count + 1;
+        string justificante = PrepararJustificante(numeroOperacion, nombreCliente, nombresModalidades[modalidad],
+            direccionCliente, ticket, entregado, cambio);
+        clientes.Add(nombreCliente);
+        totales.Add(totalAPagar);
+        justificantes.Add(numeroOperacion, justificante);
+        informe[menu, modalidad]++;
+        stockMenus[menu] -= cantidad;
+        foreach (int i in extrasElegidos)
+        {
+            stockExtras[i]--;
+        }
+
+        Console.WriteLine(justificante);
+    }
+
+    static ArrayList ElegirExtras(string[] nombres, double[] precios, int[] stock, double priceTotal)
+    {
+        ArrayList extrasElegidos = new ArrayList();
+        int opcion;
+        do
+        {
+            Console.WriteLine("\n======= Extras =======");
+            MostrarCatalogo(nombres, precios);
+            Console.WriteLine("0 - Continuar");
+            opcion = LeerOpcion("Elige un extra para añadirlo o quitarlo: ", 0, 3);
+            if (opcion != 0)
+            {
+                int i = opcion - 1;
+                if (extrasElegidos.Contains(i))
+                {
+                    extrasElegidos.Remove(i);
+                }
+                else if (stock[i] > 0)
+                {
+                    extrasElegidos.Add(i);
+                }
+                else
+                {
+                    Console.WriteLine($"No hay stock de {nombres[i]}");
+                }
+                double provisional = priceTotal + SumarExtras(extrasElegidos, precios);
+                Console.WriteLine($"Extras: {extrasElegidos.Count}. Total provisional: {provisional:F2}€");
+            }
+        } while (opcion != 0);
+        return extrasElegidos;
+    }
+
+    static double SumarExtras(ArrayList extrasElegidos, double[] precios)
+    {
+        double suma = 0;
+        foreach (int i in extrasElegidos)
+        {
+            suma += precios[i];
+        }
+        return suma;
+    }
+
+    static double CalcularDescuento(double subtotal, string cupon)
+    {
+        const string cuponValido = "Mikel2026";
+        const double porcentajeDescuento = 0.26;
+        if (cupon.Equals(cuponValido, StringComparison.OrdinalIgnoreCase))
+        {
+            return Math.Round(subtotal * porcentajeDescuento, 2);
+        }
+        if (cupon != "")
+        {
+            Console.WriteLine("Cupón no válido");
+        }
+        return 0;
+    }
+
+    static double ValidarPago(double totalAPagar)
+    {
+        double efectivo = double.Parse(LeerTextoObligatorio("Cantidad entregada por el cliente: "));
+        while (efectivo < totalAPagar)
+        {
+            Console.WriteLine($"Cantidad insuficiente. Faltan {totalAPagar - efectivo:F2}€");
+            efectivo = double.Parse(LeerTextoObligatorio("Cantidad entregada por el cliente: "));
+        }
+        return efectivo;
+    }
+
+    static string PrepararJustificante(int numero, string cliente, string modalidad, string direccion,
+        string ticket, double entregado, double cambio)
+    {
+        string texto = "\n============ TICKET DE COMPRA ============\n";
+        texto += $"Operación nº: {numero}\nCliente: {cliente}\nModalidad: {modalidad}\n";
+        if (direccion != "")
+        {
+            texto += $"Dirección: {direccion}\n";
+        }
+        texto += ticket;
+        texto += $"\nEntregado: {entregado:F2}€\nCambio a devolver: {cambio:F2}€";
+        return texto;
+    }
+    #endregion
+
+    #region 3 - Crear menus
+    static void CrearMenus(string[] nombresPersonalizados, string[] descripciones, bool[] existen)
+    {
+        int opcionMenuPersonalizado;
+        do
+        {
+            Console.WriteLine("\n======= Creacion de Menus =======");
+            Console.WriteLine("1 - Crear nuevo menu");
+            Console.WriteLine("2 - Eliminar menu");
+            Console.WriteLine("3 - Editar menu (nombre e ingredientes)");
+            Console.WriteLine("0 - Volver");
+            opcionMenuPersonalizado = LeerOpcion("Elige una opción: ", 0, 3);
+
+            if (opcionMenuPersonalizado != 0)
+            {
+                int i = ElegirHueco(nombresPersonalizados, existen);
+
+                if (opcionMenuPersonalizado == 1 && existen[i])
+                {
+                    Console.WriteLine($"Ya existe el menu: {nombresPersonalizados[i]}");
+                }
+                else if (opcionMenuPersonalizado != 1 && !existen[i])
+                {
+                    Console.WriteLine($"El menu {i + 1} no existe");
+                }
+                else if (opcionMenuPersonalizado == 2)
+                {
+                    EliminarMenu(i, nombresPersonalizados, descripciones, existen);
+                }
+                else
+                {
+                    GuardarMenu(i, nombresPersonalizados, descripciones, existen);
+                }
+            }
+        } while (opcionMenuPersonalizado != 0);
+    }
+
+    static int ElegirHueco(string[] nombresPersonalizados, bool[] existen)
+    {
+        for (int i = 0; i < existen.Length; i++)
+        {
+            if (existen[i])
+            {
+                Console.WriteLine($"{i + 1} - {nombresPersonalizados[i]}");
             }
             else
             {
-                Console.WriteLine("Todavía no hay pedidos pagados.");
+                Console.WriteLine($"{i + 1} - Menu personalizado {i + 1} (libre)");
             }
-            break;
-#region 0 - Fin
-        case 0:
-            // salida con stats
-            Console.WriteLine("¡Hasta luego! Gracias por usar charca burger app.");
-            Console.WriteLine("============ RESUMEN DE CAJA ============");
-            Console.WriteLine($"Operaciones pagadas: {operacionesPagadas}");
-            Console.WriteLine($"Cobrado en efectivo: {cajaEfectivo:F2}€");
-            Console.WriteLine($"Cobrado con tarjeta: {cajaTarjeta:F2}€");
-            Console.WriteLine($"Recaudación total: {recaudacionTotal:F2}€");
-            Console.WriteLine("=========================================");
-            break;
-#endregion
-#endregion
-        default:
-            Console.WriteLine("Opción no válida");
-            break;
+        }
+        return LeerOpcion("Elige una opción: ", 1, existen.Length) - 1;
     }
-} while (opcionMenuPrincipial != 0);
 
-#endregion
+    // Sirve para crear y para editar
+    static void GuardarMenu(int i, string[] nombresPersonalizados, string[] descripciones, bool[] existen)
+    {
+        if (existen[i])
+        {
+            Console.WriteLine($"Ingredientes actuales: {descripciones[i]}");
+        }
+        nombresPersonalizados[i] = LeerTextoObligatorio("Nombre del menu: ");
+        descripciones[i] = LeerTextoObligatorio("Describe los ingredientes: ");
+        existen[i] = true;
+        Console.WriteLine("Menu guardado correctamente");
+    }
+
+    static void EliminarMenu(int i, string[] nombresPersonalizados, string[] descripciones, bool[] existen)
+    {
+        nombresPersonalizados[i] = "";
+        descripciones[i] = "";
+        existen[i] = false;
+        Console.WriteLine("Menu eliminado correctamente");
+    }
+    #endregion
+
+    #region 4 - Gestion stock
+    static void GestionStock(int[] stockMenus, int[] stockExtras, int[] stockPersonalizados,
+        string[] nombresPersonalizados, bool[] existen)
+    {
+        int opcionStock;
+        int opcionStockMenu;
+        int stockMenuMacha;
+        int stockMenuRedV;
+        int stockMenuLlave;
+        int stockMenuLotus;
+        int stockMenuBigN;
+        int stockExtraPatatasTofu;
+        int stockExtraLatte;
+        int stockExtraSalsa;
+        int stockMenuPersonalizado1 = stockPersonalizados[0];
+        string nombreMenuPersonalizado1;
+        bool existeMenuPersonalizado1;
+        int stockMenuPersonalizado2 = stockPersonalizados[1];
+        string nombreMenuPersonalizado2;
+        bool existeMenuPersonalizado2;
+        int stockMenuPersonalizado3 = stockPersonalizados[2];
+        string nombreMenuPersonalizado3;
+        bool existeMenuPersonalizado3;
+        int stockMenuPersonalizado4 = stockPersonalizados[3];
+        string nombreMenuPersonalizado4;
+        bool existeMenuPersonalizado4;
+        int stockMenuPersonalizado5 = stockPersonalizados[4];
+        string nombreMenuPersonalizado5;
+        bool existeMenuPersonalizado5;
+
+        // Pasar los datos de los arrays a las variables originales
+        stockMenuMacha = stockMenus[0];
+        stockMenuRedV = stockMenus[1];
+        stockMenuLlave = stockMenus[2];
+        stockMenuLotus = stockMenus[3];
+        stockMenuBigN = stockMenus[4];
+        stockExtraPatatasTofu = stockExtras[0];
+        stockExtraLatte = stockExtras[1];
+        stockExtraSalsa = stockExtras[2];
+        existeMenuPersonalizado1 = existen[0];
+        nombreMenuPersonalizado1 = nombresPersonalizados[0];
+        existeMenuPersonalizado2 = existen[1];
+        nombreMenuPersonalizado2 = nombresPersonalizados[1];
+        existeMenuPersonalizado3 = existen[2];
+        nombreMenuPersonalizado3 = nombresPersonalizados[2];
+        existeMenuPersonalizado4 = existen[3];
+        nombreMenuPersonalizado4 = nombresPersonalizados[3];
+        existeMenuPersonalizado5 = existen[4];
+        nombreMenuPersonalizado5 = nombresPersonalizados[4];
+
+        // Gestionar stock 
+        do
+        {
+            Console.WriteLine("");
+            Console.WriteLine("====================");
+            Console.WriteLine("Stock menus");
+            Console.WriteLine("====================");
+            Console.WriteLine($"1 - Menu Matcha ---{stockMenuMacha} Restantes");
+            Console.WriteLine($"2 - Menu Red Velvet ---{stockMenuRedV} Restantes");
+            Console.WriteLine($"3 - Menu Lotus ---{stockMenuLotus} Restantes");
+            Console.WriteLine($"4 - Menu Llave Acida ---{stockMenuLlave} Restantes");
+            Console.WriteLine($"5 - Menu Big N ---{stockMenuBigN} Restantes");
+            if (existeMenuPersonalizado1) Console.WriteLine($"6 - {nombreMenuPersonalizado1} ---{stockMenuPersonalizado1} Restantes");
+            if (existeMenuPersonalizado2) Console.WriteLine($"7 - {nombreMenuPersonalizado2} ---{stockMenuPersonalizado2} Restantes");
+            if (existeMenuPersonalizado3) Console.WriteLine($"8 - {nombreMenuPersonalizado3} ---{stockMenuPersonalizado3} Restantes");
+            if (existeMenuPersonalizado4) Console.WriteLine($"9 - {nombreMenuPersonalizado4} ---{stockMenuPersonalizado4} Restantes");
+            if (existeMenuPersonalizado5) Console.WriteLine($"10 - {nombreMenuPersonalizado5} ---{stockMenuPersonalizado5} Restantes");
+            Console.WriteLine($"11 - Patatas de tofu ---{stockExtraPatatasTofu} Restantes");
+            Console.WriteLine($"12 - Bebida Café Latte ---{stockExtraLatte} Restantes");
+            Console.WriteLine($"13 - Salsa Secreta Barrigitas ---{stockExtraSalsa} Restantes");
+            Console.WriteLine("0 - Volver");
+
+            Console.Write("Selecciona una opcion: ");
+            opcionStock = int.Parse(Console.ReadLine()!);
+
+            bool opcionStockDisponible = opcionStock >= 1 && opcionStock <= 5;
+            if (opcionStock == 6) opcionStockDisponible = existeMenuPersonalizado1;
+            if (opcionStock == 7) opcionStockDisponible = existeMenuPersonalizado2;
+            if (opcionStock == 8) opcionStockDisponible = existeMenuPersonalizado3;
+            if (opcionStock == 9) opcionStockDisponible = existeMenuPersonalizado4;
+            if (opcionStock == 10) opcionStockDisponible = existeMenuPersonalizado5;
+            if (opcionStock >= 11 && opcionStock <= 13) opcionStockDisponible = true;
+
+            if (opcionStockDisponible)
+            {
+                switch (opcionStock)
+                {
+                    case 1:
+                        Console.WriteLine("====================");
+                        Console.WriteLine("Gestion de stock Menu Matcha");
+                        Console.WriteLine("====================");
+                        Console.WriteLine("1 - Agregar");
+                        Console.WriteLine("2 - Restar");
+                        Console.WriteLine("0 - Volver");
+
+                        Console.Write("Selecciona una opcion: ");
+                        opcionStockMenu = int.Parse(Console.ReadLine()!);
+
+                        if (opcionStockMenu == 1)
+                        {
+                            Console.Write("Selecciona una cantidad a agregar: ");
+                            stockMenuMacha += int.Parse(Console.ReadLine()!);
+                            Console.WriteLine("Cantidad agregada correctamente");
+                        }
+                        else if (opcionStockMenu == 2)
+                        {
+                            Console.Write("Selecciona una cantidad a restar: ");
+                            stockMenuMacha -= int.Parse(Console.ReadLine()!);
+                            Console.WriteLine("Cantidad restada correctamente");
+                        }
+                        break;
+
+                    case 2:
+                        Console.WriteLine("====================");
+                        Console.WriteLine("Gestion de stock Menu Red Velvet");
+                        Console.WriteLine("====================");
+                        Console.WriteLine("1 - Agregar");
+                        Console.WriteLine("2 - Restar");
+                        Console.WriteLine("0 - Volver");
+
+                        Console.Write("Selecciona una opcion: ");
+                        opcionStockMenu = int.Parse(Console.ReadLine()!);
+
+                        if (opcionStockMenu == 1)
+                        {
+                            Console.Write("Selecciona una cantidad a agregar: ");
+                            stockMenuRedV += int.Parse(Console.ReadLine()!);
+                            Console.WriteLine("Cantidad agregada correctamente");
+                        }
+                        else if (opcionStockMenu == 2)
+                        {
+                            Console.Write("Selecciona una cantidad a restar: ");
+                            stockMenuRedV -= int.Parse(Console.ReadLine()!);
+                            Console.WriteLine("Cantidad restada correctamente");
+                        }
+                        break;
+
+                    case 3:
+                        Console.WriteLine("====================");
+                        Console.WriteLine("Gestion de stock Menu Lotus");
+                        Console.WriteLine("====================");
+                        Console.WriteLine("1 - Agregar");
+                        Console.WriteLine("2 - Restar");
+                        Console.WriteLine("0 - Volver");
+
+                        Console.Write("Selecciona una opcion: ");
+                        opcionStockMenu = int.Parse(Console.ReadLine()!);
+
+                        if (opcionStockMenu == 1)
+                        {
+                            Console.Write("Selecciona una cantidad a agregar: ");
+                            stockMenuLotus += int.Parse(Console.ReadLine()!);
+                            Console.WriteLine("Cantidad agregada correctamente");
+                        }
+                        else if (opcionStockMenu == 2)
+                        {
+                            Console.Write("Selecciona una cantidad a restar: ");
+                            stockMenuLotus -= int.Parse(Console.ReadLine()!);
+                            Console.WriteLine("Cantidad restada correctamente");
+                        }
+                        break;
+
+                    case 4:
+                        Console.WriteLine("====================");
+                        Console.WriteLine("Gestion de stock Menu Llave Acida");
+                        Console.WriteLine("====================");
+                        Console.WriteLine("1 - Agregar");
+                        Console.WriteLine("2 - Restar");
+                        Console.WriteLine("0 - Volver");
+
+                        Console.Write("Selecciona una opcion: ");
+                        opcionStockMenu = int.Parse(Console.ReadLine()!);
+
+                        if (opcionStockMenu == 1)
+                        {
+                            Console.Write("Selecciona una cantidad a agregar: ");
+                            stockMenuLlave += int.Parse(Console.ReadLine()!);
+                            Console.WriteLine("Cantidad agregada correctamente");
+                        }
+                        else if (opcionStockMenu == 2)
+                        {
+                            Console.Write("Selecciona una cantidad a restar: ");
+                            stockMenuLlave -= int.Parse(Console.ReadLine()!);
+                            Console.WriteLine("Cantidad restada correctamente");
+                        }
+                        break;
+
+                    case 5:
+                        Console.WriteLine("====================");
+                        Console.WriteLine("Gestion de stock Menu Big N");
+                        Console.WriteLine("====================");
+                        Console.WriteLine("1 - Agregar");
+                        Console.WriteLine("2 - Restar");
+                        Console.WriteLine("0 - Volver");
+
+                        Console.Write("Selecciona una opcion: ");
+                        opcionStockMenu = int.Parse(Console.ReadLine()!);
+
+                        if (opcionStockMenu == 1)
+                        {
+                            Console.Write("Selecciona una cantidad a agregar: ");
+                            stockMenuBigN += int.Parse(Console.ReadLine()!);
+                            Console.WriteLine("Cantidad agregada correctamente");
+                        }
+                        else if (opcionStockMenu == 2)
+                        {
+                            Console.Write("Selecciona una cantidad a restar: ");
+                            stockMenuBigN -= int.Parse(Console.ReadLine()!);
+                            Console.WriteLine("Cantidad restada correctamente");
+                        }
+                        break;
+
+                    case 6:
+                        Console.WriteLine("====================");
+                        Console.WriteLine($"Gestion de stock Menu {nombreMenuPersonalizado1}");
+                        Console.WriteLine("====================");
+                        Console.WriteLine("1 - Agregar");
+                        Console.WriteLine("2 - Restar");
+                        Console.WriteLine("0 - Volver");
+
+                        Console.Write("Selecciona una opcion: ");
+                        opcionStockMenu = int.Parse(Console.ReadLine()!);
+
+                        if (opcionStockMenu == 1)
+                        {
+                            Console.Write("Selecciona una cantidad a agregar: ");
+                            stockMenuPersonalizado1 += int.Parse(Console.ReadLine()!);
+                            Console.WriteLine("Cantidad agregada correctamente");
+                        }
+                        else if (opcionStockMenu == 2)
+                        {
+                            Console.Write("Selecciona una cantidad a restar: ");
+                            stockMenuPersonalizado1 -= int.Parse(Console.ReadLine()!);
+                            Console.WriteLine("Cantidad restada correctamente");
+                        }
+                        break;
+
+                    case 7:
+                        Console.WriteLine("====================");
+                        Console.WriteLine($"Gestion de stock Menu {nombreMenuPersonalizado2}");
+                        Console.WriteLine("====================");
+                        Console.WriteLine("1 - Agregar");
+                        Console.WriteLine("2 - Restar");
+                        Console.WriteLine("0 - Volver");
+
+                        Console.Write("Selecciona una opcion: ");
+                        opcionStockMenu = int.Parse(Console.ReadLine()!);
+
+                        if (opcionStockMenu == 1)
+                        {
+                            Console.Write("Selecciona una cantidad a agregar: ");
+                            stockMenuPersonalizado2 += int.Parse(Console.ReadLine()!);
+                            Console.WriteLine("Cantidad agregada correctamente");
+                        }
+                        else if (opcionStockMenu == 2)
+                        {
+                            Console.Write("Selecciona una cantidad a restar: ");
+                            stockMenuPersonalizado2 -= int.Parse(Console.ReadLine()!);
+                            Console.WriteLine("Cantidad restada correctamente");
+                        }
+                        break;
+
+                    case 8:
+                        Console.WriteLine("====================");
+                        Console.WriteLine($"Gestion de stock Menu {nombreMenuPersonalizado3}");
+                        Console.WriteLine("====================");
+                        Console.WriteLine("1 - Agregar");
+                        Console.WriteLine("2 - Restar");
+                        Console.WriteLine("0 - Volver");
+
+                        Console.Write("Selecciona una opcion: ");
+                        opcionStockMenu = int.Parse(Console.ReadLine()!);
+
+                        if (opcionStockMenu == 1)
+                        {
+                            Console.Write("Selecciona una cantidad a agregar: ");
+                            stockMenuPersonalizado3 += int.Parse(Console.ReadLine()!);
+                            Console.WriteLine("Cantidad agregada correctamente");
+                        }
+                        else if (opcionStockMenu == 2)
+                        {
+                            Console.Write("Selecciona una cantidad a restar: ");
+                            stockMenuPersonalizado3 -= int.Parse(Console.ReadLine()!);
+                            Console.WriteLine("Cantidad restada correctamente");
+                        }
+                        break;
+
+                    case 9:
+                        Console.WriteLine("====================");
+                        Console.WriteLine($"Gestion de stock Menu {nombreMenuPersonalizado4}");
+                        Console.WriteLine("====================");
+                        Console.WriteLine("1 - Agregar");
+                        Console.WriteLine("2 - Restar");
+                        Console.WriteLine("0 - Volver");
+
+                        Console.Write("Selecciona una opcion: ");
+                        opcionStockMenu = int.Parse(Console.ReadLine()!);
+
+                        if (opcionStockMenu == 1)
+                        {
+                            Console.Write("Selecciona una cantidad a agregar: ");
+                            stockMenuPersonalizado4 += int.Parse(Console.ReadLine()!);
+                            Console.WriteLine("Cantidad agregada correctamente");
+                        }
+                        else if (opcionStockMenu == 2)
+                        {
+                            Console.Write("Selecciona una cantidad a restar: ");
+                            stockMenuPersonalizado4 -= int.Parse(Console.ReadLine()!);
+                            Console.WriteLine("Cantidad restada correctamente");
+                        }
+                        break;
+
+                    case 10:
+                        Console.WriteLine("====================");
+                        Console.WriteLine($"Gestion de stock Menu {nombreMenuPersonalizado5}");
+                        Console.WriteLine("====================");
+                        Console.WriteLine("1 - Agregar");
+                        Console.WriteLine("2 - Restar");
+                        Console.WriteLine("0 - Volver");
+
+                        Console.Write("Selecciona una opcion: ");
+                        opcionStockMenu = int.Parse(Console.ReadLine()!);
+
+                        if (opcionStockMenu == 1)
+                        {
+                            Console.Write("Selecciona una cantidad a agregar: ");
+                            stockMenuPersonalizado5 += int.Parse(Console.ReadLine()!);
+                            Console.WriteLine("Cantidad agregada correctamente");
+                        }
+                        else if (opcionStockMenu == 2)
+                        {
+                            Console.Write("Selecciona una cantidad a restar: ");
+                            stockMenuPersonalizado5 -= int.Parse(Console.ReadLine()!);
+                            Console.WriteLine("Cantidad restada correctamente");
+                        }
+                        break;
+
+                    case 11:
+                        Console.WriteLine("====================");
+                        Console.WriteLine("Gestion de stock Patatas de tofu");
+                        Console.WriteLine("====================");
+                        Console.WriteLine("1 - Agregar");
+                        Console.WriteLine("2 - Restar");
+                        Console.WriteLine("0 - Volver");
+
+                        Console.Write("Selecciona una opcion: ");
+                        opcionStockMenu = int.Parse(Console.ReadLine()!);
+
+                        if (opcionStockMenu == 1)
+                        {
+                            Console.Write("Selecciona una cantidad a agregar: ");
+                            stockExtraPatatasTofu += int.Parse(Console.ReadLine()!);
+                            Console.WriteLine("Cantidad agregada correctamente");
+                        }
+                        else if (opcionStockMenu == 2)
+                        {
+                            Console.Write("Selecciona una cantidad a restar: ");
+                            stockExtraPatatasTofu -= int.Parse(Console.ReadLine()!);
+                            Console.WriteLine("Cantidad restada correctamente");
+                        }
+                        break;
+
+                    case 12:
+                        Console.WriteLine("====================");
+                        Console.WriteLine("Gestion de stock Bebida Café Latte");
+                        Console.WriteLine("====================");
+                        Console.WriteLine("1 - Agregar");
+                        Console.WriteLine("2 - Restar");
+                        Console.WriteLine("0 - Volver");
+
+                        Console.Write("Selecciona una opcion: ");
+                        opcionStockMenu = int.Parse(Console.ReadLine()!);
+
+                        if (opcionStockMenu == 1)
+                        {
+                            Console.Write("Selecciona una cantidad a agregar: ");
+                            stockExtraLatte += int.Parse(Console.ReadLine()!);
+                            Console.WriteLine("Cantidad agregada correctamente");
+                        }
+                        else if (opcionStockMenu == 2)
+                        {
+                            Console.Write("Selecciona una cantidad a restar: ");
+                            stockExtraLatte -= int.Parse(Console.ReadLine()!);
+                            Console.WriteLine("Cantidad restada correctamente");
+                        }
+                        break;
+
+                    case 13:
+                        Console.WriteLine("====================");
+                        Console.WriteLine("Gestion de stock Salsa Secreta Barrigitas");
+                        Console.WriteLine("====================");
+                        Console.WriteLine("1 - Agregar");
+                        Console.WriteLine("2 - Restar");
+                        Console.WriteLine("0 - Volver");
+
+                        Console.Write("Selecciona una opcion: ");
+                        opcionStockMenu = int.Parse(Console.ReadLine()!);
+
+                        if (opcionStockMenu == 1)
+                        {
+                            Console.Write("Selecciona una cantidad a agregar: ");
+                            stockExtraSalsa += int.Parse(Console.ReadLine()!);
+                            Console.WriteLine("Cantidad agregada correctamente");
+                        }
+                        else if (opcionStockMenu == 2)
+                        {
+                            Console.Write("Selecciona una cantidad a restar: ");
+                            stockExtraSalsa -= int.Parse(Console.ReadLine()!);
+                            Console.WriteLine("Cantidad restada correctamente");
+                        }
+                        break;
+                }
+            }
+            else if (opcionStock != 0)
+            {
+                Console.WriteLine("Opción no existente");
+            }
+        } while (opcionStock != 0);
+
+        // Guardar los cambios en los arrays
+        stockMenus[0] = stockMenuMacha;
+        stockMenus[1] = stockMenuRedV;
+        stockMenus[2] = stockMenuLlave;
+        stockMenus[3] = stockMenuLotus;
+        stockMenus[4] = stockMenuBigN;
+        stockExtras[0] = stockExtraPatatasTofu;
+        stockExtras[1] = stockExtraLatte;
+        stockExtras[2] = stockExtraSalsa;
+        stockPersonalizados[0] = stockMenuPersonalizado1;
+        stockPersonalizados[1] = stockMenuPersonalizado2;
+        stockPersonalizados[2] = stockMenuPersonalizado3;
+        stockPersonalizados[3] = stockMenuPersonalizado4;
+        stockPersonalizados[4] = stockMenuPersonalizado5;
+    }
+    #endregion
+
+    #region 5 - Estadisticas compra
+    static void Estadisticas(List<string> clientes, List<double> totales)
+    {
+        int operacionesPagadas;
+        double recaudacionTotal;
+        double pedidoMayorImporte;
+        string clienteMayorImporte;
+
+        // Calcular las estadísticas a partir de los pedidos guardados
+        operacionesPagadas = totales.Count;
+        recaudacionTotal = 0;
+        pedidoMayorImporte = 0;
+        clienteMayorImporte = "";
+        for (int i = 0; i < totales.Count; i++)
+        {
+            recaudacionTotal += totales[i];
+            if (totales[i] > pedidoMayorImporte)
+            {
+                pedidoMayorImporte = totales[i];
+                clienteMayorImporte = clientes[i];
+            }
+        }
+
+        // stats compra
+        Console.WriteLine("======= Estadísticas =======");
+        Console.WriteLine($"Número de operaciones pagadas: {operacionesPagadas}");
+        Console.WriteLine($"Recaudación total: {recaudacionTotal:F2}€");
+        if (operacionesPagadas > 0)
+        {
+            Console.WriteLine($"Media de gasto por pedido: {recaudacionTotal / operacionesPagadas:F2}€");
+            Console.WriteLine($"Pedido de mayor importe: {pedidoMayorImporte:F2}€");
+            Console.WriteLine($"Cliente de ese pedido: {clienteMayorImporte}");
+        }
+        else
+        {
+            Console.WriteLine("Todavía no hay pedidos pagados.");
+        }
+    }
+    #endregion
+}
